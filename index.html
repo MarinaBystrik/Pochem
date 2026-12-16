@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12181D" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Почём">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<title>Почём</title>
+<style>
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --surface2:#F7F9FA; --text:#1E2B37; --muted:#56646F; --line:#DDE4E8;
+  --btn:#FFFFFF; --btn-border:#CFD8DE; --primary:#2F4558; --primary-text:#FFFFFF; --focus:#3A6FB8;
+  --cheap:#E3F4CF; --exp:#FBDDE3; --normal:#FFFFFF; --normal-border:#DDE4E8; --pad-text:#1E2B37;
+  --spark:#7D8A93; --grid:#E6EBEE; --warn-bg:#FFF6DB; --warn-border:#EED9A0; --err:#A3263A; --ok:#2E6B2F;
+  --chip-text:#1E2B37;
+  --c-biedronka:#F9D9DA; --c-carrefour:#D8E6F8; --c-lidl:#FBF0C4; --c-auchan:#FFFFFF; --c-allegro:#FCE2CC; --c-zabka:#D7EEDA; --c-other:#E8ECEE;
+  --b-auchan:#CBD5DA;
+  --l-biedronka:#D0555D; --l-carrefour:#4C82CC; --l-lidl:#A97E00; --l-auchan:#6F7C85; --l-allegro:#CC6420; --l-zabka:#3F8C4D; --l-other:#8A969E;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12181D; --surface:#1B232A; --surface2:#20292F; --text:#E3E9ED; --muted:#9AA7B0; --line:#2E3A42;
+    --btn:#1B232A; --btn-border:#3A4851; --primary:#C9D6DF; --primary-text:#12181D; --focus:#7FA8E0;
+    --cheap:#2E4224; --exp:#4A2830; --normal:#1B232A; --normal-border:#3A4851; --pad-text:#E3E9ED;
+    --spark:#7F8C95; --grid:#28333A; --warn-bg:#3A3320; --warn-border:#5C5030; --err:#F08A9A; --ok:#8BCB8C;
+    --chip-text:#E3E9ED;
+    --c-biedronka:#4A2E31; --c-carrefour:#283A52; --c-lidl:#4A4224; --c-auchan:#1B232A; --c-allegro:#4D3423; --c-zabka:#263F2B; --c-other:#2C353C;
+    --b-auchan:#4A5862;
+    --l-biedronka:#E07A81; --l-carrefour:#6F9EE0; --l-lidl:#C9A030; --l-auchan:#9AA7B0; --l-allegro:#E08550; --l-zabka:#5FAE6D; --l-other:#A3AEB5;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header.top .bar{max-width:1100px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:8px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;
+  border:1px solid var(--btn-border);background:var(--btn);text-decoration:none;cursor:pointer;font-size:15px;white-space:nowrap}
+.btn.primary{background:var(--primary);color:var(--primary-text);border-color:var(--primary)}
+.btn.danger{color:var(--err)}
+.btn.small{min-height:44px;padding:0 10px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.linkbtn{background:none;border:0;padding:0 4px;min-height:44px;color:var(--focus);text-decoration:underline;cursor:pointer;font-size:15px}
+h1{font-size:24px;margin:16px 0 4px;line-height:1.25;overflow-wrap:anywhere}
+h2{font-size:18px;margin:24px 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.notice{border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px}
+.notice strong{font-weight:700}
+.notice a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.search{width:100%;min-height:44px;border:1px solid var(--btn-border);border-radius:10px;background:var(--surface);padding:0 12px;margin:12px 0 8px;font-size:16px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fbtn{min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--btn-border);background:var(--surface);cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.fbtn[aria-pressed="true"]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);font-weight:600}
+.sep{width:1px;background:var(--line);margin:4px 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;min-width:0}
+.card:hover{border-color:var(--btn-border)}
+.card-name{font-weight:600;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.pad{display:inline-block;align-self:flex-start;border-radius:8px;padding:4px 10px;font-weight:700;color:var(--pad-text);background:var(--normal);border:1px solid transparent;white-space:nowrap}
+.pad.normal,.pad.few{border-color:var(--normal-border)}
+.pad.cheap{background:var(--cheap)} .pad.exp{background:var(--exp)}
+.card .pad{font-size:24px;line-height:1.2}
+.delta{font-size:14px;color:var(--muted)}
+.delta b{color:var(--text);font-weight:600}
+.spark{display:block;width:100%;height:30px}
+.card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:auto;font-size:14px;color:var(--muted)}
+.chip{display:inline-block;font-size:13px;line-height:1.35;padding:2px 8px;border-radius:6px;color:var(--chip-text);background:var(--c-other);white-space:nowrap;font-weight:500}
+.chip.biedronka{background:var(--c-biedronka)} .chip.carrefour{background:var(--c-carrefour)} .chip.lidl{background:var(--c-lidl)}
+.chip.auchan{background:var(--c-auchan);box-shadow:inset 0 0 0 1px var(--b-auchan)} .chip.allegro{background:var(--c-allegro)} .chip.zabka{background:var(--c-zabka)}
+.seller{overflow-wrap:anywhere}
+.empty{padding:32px 0;text-align:center;color:var(--muted)}
+/* product */
+.back{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.stat .k{font-size:13px;color:var(--muted)} .stat .v{font-size:19px;font-weight:700;white-space:nowrap}
+.lastline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0}
+.lastline .pad{font-size:30px}
+.chart-wrap{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 6px 6px}
+.chart{display:block;width:100%;touch-action:manipulation;cursor:crosshair}
+.chart text{fill:var(--muted);font-size:12px}
+.chart .gridl{stroke:var(--grid);stroke-width:1}
+.chart .medl{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.chart .ln{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{stroke:var(--surface);stroke-width:1.5}
+.chart .hl{fill:none;stroke:var(--text);stroke-width:2}
+.s-biedronka{stroke:var(--l-biedronka)} .f-biedronka{fill:var(--l-biedronka)}
+.s-carrefour{stroke:var(--l-carrefour)} .f-carrefour{fill:var(--l-carrefour)}
+.s-lidl{stroke:var(--l-lidl)} .f-lidl{fill:var(--l-lidl)}
+.s-auchan{stroke:var(--l-auchan)} .f-auchan{fill:var(--l-auchan)}
+.s-allegro{stroke:var(--l-allegro)} .f-allegro{fill:var(--l-allegro)}
+.s-zabka{stroke:var(--l-zabka)} .f-zabka{fill:var(--l-zabka)}
+.s-other{stroke:var(--l-other)} .f-other{fill:var(--l-other)}
+.chart .pt.ring{fill:var(--surface);stroke-width:2.25}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--btn-border);border-radius:8px;padding:6px 9px;font-size:14px;line-height:1.3;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 4px 2px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:26px;height:14px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface2)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow-x:auto}
+.cycle p{margin:6px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+/* add */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border:1.5px dashed var(--btn-border);border-radius:12px;background:var(--surface);cursor:pointer;text-align:center;padding:12px}
+.drop.over{border-color:var(--focus)}
+textarea{width:100%;min-height:120px;border:1px solid var(--btn-border);border-radius:10px;background:var(--surface);padding:10px;font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.err{color:var(--err);font-size:15px;margin:6px 0;white-space:pre-wrap}
+.okc{color:var(--ok)}
+.draft{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.draft-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted);min-width:0}
+label.f.wide{grid-column:span 2}
+@media (min-width:700px){label.f.wide{grid-column:auto}}
+label.f input,label.f select,.irow input{min-height:44px;border:1px solid var(--btn-border);border-radius:8px;background:var(--surface);padding:0 10px;font-size:16px;color:var(--text);width:100%;min-width:0}
+.items{display:flex;flex-direction:column;gap:8px}
+.irow{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.irow .iname{grid-column:1 / -1}
+.irow .ilabel{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px;min-width:0}
+.irow .del{align-self:end}
+.check{margin:10px 0 0;font-size:15px}
+.preview img{max-width:100%;max-height:320px;border-radius:8px;border:1px solid var(--line);display:block;margin:8px 0}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.rcard summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;list-style:none}
+.rcard summary::-webkit-details-marker{display:none}
+.rcard .tot{margin-left:auto;font-weight:700;white-space:nowrap}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);padding:16px;width:min(440px,calc(100vw - 32px));max-height:80vh}
+dialog::backdrop{background:rgba(18,24,29,.35)}
+.plist{display:flex;flex-direction:column;gap:4px;max-height:45vh;overflow:auto;margin:8px 0}
+.plist button{text-align:left;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);padding:6px 10px;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--primary);color:var(--primary-text);border-radius:10px;padding:10px 14px;max-width:calc(100vw - 32px);font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--surface2);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);border-radius:8px;padding:10px;font-size:13px;margin:8px 0}
+@media (min-width:700px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .irow{grid-template-columns:2.4fr 1fr 1fr 1fr 44px}
+  .irow .iname{grid-column:auto}
+  h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="#/">Почём</a>
+  <a class="btn" href="#/receipts">Чеки</a>
+  <a class="btn" href="#/data">Данные</a>
+  <a class="btn primary" href="#/add">+ Чек</a>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script>
+'use strict';
+/* ================= Константы ================= */
+const KEY = 'pochem.v2', KEY_V1 = 'pochem.v1';
+const STORES = [
+  {id:'biedronka', name:'Biedronka', shape:'circle',  re:/biedronk|jeronimo/i},
+  {id:'carrefour', name:'Carrefour', shape:'square',  re:/carrefour/i},
+  {id:'lidl',      name:'Lidl',      shape:'triangle',re:/\blidl/i},
+  {id:'auchan',    name:'Auchan',    shape:'diamond', re:/auchan/i},
+  {id:'allegro',   name:'Allegro',   shape:'tridown', re:/allegro/i},
+  {id:'zabka',     name:'Żabka',     shape:'plus',    re:/[żz]abka/i},
+  {id:'other',     name:'Другой',    shape:'ring',    re:null},
+];
+const STORE = Object.fromEntries(STORES.map(s => [s.id, s]));
+const CHEAP = -0.10, EXP = 0.10, EPS = 1e-9;
+const DAY = 864e5;
+
+/* ================= Утилиты ================= */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const money = n => (n == null || !isFinite(n)) ? '—' : r2(n).toFixed(2).replace('.', ',') + '\u00A0zł';
+const numStr = n => (n == null || !isFinite(n)) ? '' : String(r2(n)).replace('.', ',');
+const qtyStr = q => String(Math.round(q * 1000) / 1000).replace('.', ',');
+function num(v){
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  if (typeof v === 'object') return num(v.value ?? v.amount ?? v.gross ?? null);
+  let s = String(v).replace(/\s|\u00A0/g, '').replace(/zł|pln|zl/ig, '');
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
+  s = s.replace(',', '.');
+  const n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+const norm = s => String(s ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+function median(a){ if (!a.length) return null; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
+const pad2 = n => String(n).padStart(2, '0');
+function localISO(d){ return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+function normDate(v, t){
+  if (v == null || v === '') return '';
+  if (typeof v === 'number'){ const d = new Date(v > 1e12 ? v : v * 1000); return isNaN(d) ? '' : localISO(d); }
+  let s = String(v).trim(), m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?)?\s*(Z|[+-]\d{2}:?\d{2})?$/))){
+    if (m[6] && m[4] != null){ const d = new Date(s.replace(' ', 'T')); if (!isNaN(d)) return localISO(d); }
+    const hh = m[4] != null ? pad2(m[4]) : null, mm = m[5];
+    let time = hh ? `${hh}:${mm}` : timeOf(t);
+    return `${m[1]}-${m[2]}-${m[3]}T${time || '00:00'}`;
+  }
+  if ((m = s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})(?:[ ,T]+(\d{1,2}):(\d{2}))?/))){
+    const time = m[4] != null ? `${pad2(m[4])}:${m[5]}` : (timeOf(t) || '00:00');
+    return `${m[3]}-${pad2(m[2])}-${pad2(m[1])}T${time}`;
+  }
+  const d = new Date(s); return isNaN(d) ? '' : localISO(d);
+}
+function timeOf(t){ if (!t) return ''; const m = String(t).match(/(\d{1,2}):(\d{2})/); return m ? `${pad2(m[1])}:${m[2]}` : ''; }
+const dateRu = iso => iso ? `${iso.slice(8,10)}.${iso.slice(5,7)}.${iso.slice(0,4)}` : '—';
+const dateTimeRu = iso => iso ? dateRu(iso) + (iso.slice(11,16) && iso.slice(11,16) !== '00:00' ? ' ' + iso.slice(11,16) : '') : '—';
+const dayNum = iso => Math.round(Date.UTC(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10)) / DAY);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function detectStore(text){
+  const s = String(text || '');
+  for (const st of STORES) if (st.re && st.re.test(s)) return st.id;
+  return 'other';
+}
+function storeLabel(store, storeName){ return store === 'other' ? (storeName || 'Другой') : STORE[store]?.name || 'Другой'; }
+function chip(store, storeName){ return `<span class="chip ${esc(store)}">${esc(storeLabel(store, storeName))}</span>`; }
+function plural(n, one, few, many){ const a = Math.abs(n) % 100, b = a % 10; return (a > 10 && a < 20) ? many : b === 1 ? one : (b >= 2 && b <= 4) ? few : many; }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3500); }
+
+/* ================= Хранилище ================= */
+let db = null;
+let v1Info = null; // {found, receipts, skipped}
+function emptyDB(){ return {version:2, receipts:[], renames:{}, lastBackup:0, lastChange:0, v1:{migrated:false}}; }
+function load(){
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch(e){}
+  if (raw){
+    try { db = Object.assign(emptyDB(), JSON.parse(raw)); }
+    catch(e){ db = emptyDB(); toast('Сохранённые данные повреждены — откройте «Данные»'); localStorage.setItem(KEY + '.broken.' + Date.now(), raw); }
+  } else db = emptyDB();
+  db.receipts = (db.receipts || []).map(cleanReceipt).filter(Boolean);
+  migrateV1();
+}
+function migrateV1(){
+  let raw = null;
+  try { raw = localStorage.getItem(KEY_V1); } catch(e){}
+  if (!raw){ v1Info = {found:false}; return; }
+  v1Info = {found:true, size:raw.length};
+  if (db.v1 && db.v1.migrated){ Object.assign(v1Info, db.v1); return; }
+  let data;
+  try { data = JSON.parse(raw); } catch(e){ v1Info.error = 'pochem.v1 не читается как JSON: ' + e.message; db.v1 = {migrated:false, error:v1Info.error}; return; }
+  const res = receiptsFromData(data);
+  let added = 0, dups = 0;
+  for (const r of res.receipts){
+    const c = cleanReceipt(Object.assign({}, r, {source: r.source || 'pochem.v1'}));
+    if (!c) continue;
+    if (findDup(c)) { dups++; continue; }
+    db.receipts.push(c); added++;
+  }
+  const ren = data && typeof data === 'object' && !Array.isArray(data) ? (data.renames || data.aliases || null) : null;
+  if (ren && typeof ren === 'object') for (const [k, v] of Object.entries(ren)) if (typeof v === 'string' && !db.renames[norm(k)]) db.renames[norm(k)] = v;
+  db.v1 = {migrated:true, at:Date.now(), receipts:added, dups, skipped:res.skipped, warnings:res.warnings.slice(0, 5)};
+  Object.assign(v1Info, db.v1);
+  if (added) db.lastChange = Date.now();
+  save(true);
+}
+function save(quiet){
+  try { localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch(e){ alert('Не удалось сохранить: в хранилище браузера не хватает места. Скачайте резервную копию в разделе «Данные».'); return false; }
+  if (navigator.storage && navigator.storage.persist && !save.asked){ save.asked = true; navigator.storage.persist().catch(()=>{}); }
+  autosaveWrite();
+  return true;
+}
+function backupObject(){ return {app:'pochem', version:2, exportedAt:new Date().toISOString(), receipts:db.receipts, renames:db.renames}; }
+function cleanReceipt(r){
+  if (!r || typeof r !== 'object') return null;
+  const store = STORE[r.store] ? r.store : detectStore(r.storeName || r.store);
+  const items = (r.items || []).map(it => {
+    const name = String(it.name ?? '').trim();
+    const qty = num(it.qty) || 1;
+    let price = num(it.price), sum = num(it.sum);
+    if (sum == null && price != null) sum = r2(price * qty);
+    if (price == null && sum != null) price = r2(sum / qty);
+    if (!name || price == null || sum == null) return null;
+    return {name, qty, price, sum};
+  }).filter(Boolean);
+  if (!items.length) return null;
+  return {
+    id: r.id || uid(), store, storeName: store === 'other' ? String(r.storeName || '').trim() : STORE[store].name,
+    seller: store === 'allegro' ? String(r.seller || '').trim() : '',
+    date: normDate(r.date) || '', number: String(r.number ?? '').trim(),
+    total: num(r.total), items, addedAt: r.addedAt || Date.now(), source: r.source || ''
+  };
+}
+function itemsSum(r){ return r2(r.items.reduce((a, it) => a + (num(it.sum) || 0), 0)); }
+function dupKey(r){
+  const st = r.store === 'other' ? 'other:' + norm(r.storeName) : r.store;
+  if (r.number) return `n|${st}|${norm(r.number)}`;
+  return `d|${st}|${r.date}|${r2(r.total != null ? r.total : itemsSum(r)).toFixed(2)}`;
+}
+function findDup(r, list = db.receipts){ const k = dupKey(r); return list.find(x => x !== r && dupKey(x) === k); }
+
+/* ================= Разбор JSON ================= */
+function pick(o, keys){
+  if (!o || typeof o !== 'object') return undefined;
+  const map = {}; for (const k of Object.keys(o)) map[k.toLowerCase().replace(/[\s_-]/g, '')] = k;
+  for (const k of keys){ const real = map[k]; if (real !== undefined){ const v = o[real]; if (v !== undefined && v !== null && v !== '') return v; } }
+  return undefined;
+}
+const K = {
+  receipts:['receipts','checks','paragony','paragons','чеки','bills','purchases','transactions'],
+  items:['items','products','pozycje','produkty','lines','positions','товары','позиции','articles','entries'],
+  store:['store','shop','sklep','магазин','storename','shopname','retailer','market','chain','siec','sieć'],
+  seller:['seller','sprzedawca','sprzedający','sprzedajacy','vendor','продавец','merchant','sellername'],
+  date:['date','datetime','data','datazakupu','purchasedate','createdat','timestamp','дата','day'],
+  time:['time','godzina','czas','время'],
+  number:['number','receiptnumber','receiptno','receiptid','nr','numer','nrparagonu','paragon','номер','checknumber','billnumber','transactionid','orderid','id'],
+  total:['total','suma','sum','razem','totalamount','amount','dozapłaty','dozaplaty','итог','итого','сумма','totalprice','totalsum'],
+  name:['name','nazwa','product','productname','title','description','desc','название','товар','item','label','produkt'],
+  qty:['qty','quantity','ilosc','ilość','count','количество','кол-во','weight','waga','amountqty'],
+  price:['price','unitprice','cena','cenajedn','cenajednostkowa','цена','priceperunit','pricekg','unit'],
+  sum:['sum','total','value','wartosc','wartość','linetotal','totalprice','сумма','amount','kwota','stoimost'],
+  discount:['discount','rabat','upust','скидка','obnizka','obniżka','promo']
+};
+function looksLikeReceipt(o){ return o && typeof o === 'object' && !Array.isArray(o) && Array.isArray(pick(o, K.items)); }
+function looksLikeEntry(o){ return o && typeof o === 'object' && pick(o, K.name) != null && (pick(o, K.price) != null || pick(o, K.sum) != null); }
+function itemFrom(o){
+  if (!o || typeof o !== 'object') return null;
+  let name = pick(o, K.name); if (name && typeof name === 'object') name = name.name || name.title;
+  name = String(name ?? '').trim();
+  const qty = num(pick(o, K.qty)) || 1;
+  let price = num(pick(o, K.price)), sum = num(pick(o, K.sum));
+  const disc = num(pick(o, K.discount));
+  if (sum == null && price != null) sum = r2(price * qty);
+  if (disc){ sum = r2(sum - Math.abs(disc)); }
+  if (price == null && sum != null) price = r2(sum / qty);
+  if (!name || price == null) return null;
+  return {name, qty, price: r2(price), sum: r2(sum)};
+}
+function receiptFrom(o, source){
+  let storeRaw = pick(o, K.store); if (storeRaw && typeof storeRaw === 'object') storeRaw = storeRaw.name || storeRaw.title || JSON.stringify(storeRaw);
+  let seller = pick(o, K.seller); if (seller && typeof seller === 'object') seller = seller.name || seller.login || '';
+  let store = STORE[storeRaw] ? storeRaw : detectStore(storeRaw || '');
+  if (!storeRaw && store === 'other'){ store = detectStore([pick(o, ['source','platform','url']) || '', seller ? 'allegro' : ''].join(' ')); }
+  const rawItems = pick(o, K.items) || [];
+  const items = rawItems.map(itemFrom).filter(Boolean);
+  let number = pick(o, K.number); if (number && typeof number === 'object') number = '';
+  return {
+    store, storeName: store === 'other' ? String(storeRaw || '') : STORE[store].name,
+    seller: String(seller || ''), date: normDate(pick(o, K.date), pick(o, K.time)),
+    number: number != null ? String(number) : '', total: num(pick(o, K.total)),
+    items, source, skippedItems: rawItems.length - items.length
+  };
+}
+function receiptsFromData(data, source = ''){
+  const out = {receipts:[], skipped:0, warnings:[], renames:null};
+  if (data && typeof data === 'object' && !Array.isArray(data) && data.app === 'pochem'){
+    out.renames = data.renames || null;
+    for (const r of data.receipts || []){ const c = cleanReceipt(r); if (c) out.receipts.push(c); else out.skipped++; }
+    out.backup = true; return out;
+  }
+  const visit = (d) => {
+    if (Array.isArray(d)){
+      if (d.length && d.every(x => !looksLikeReceipt(x) && looksLikeEntry(x))){ flat(d); return; }
+      d.forEach(visit); return;
+    }
+    if (!d || typeof d !== 'object'){ out.skipped++; return; }
+    const inner = pick(d, K.receipts);
+    if (Array.isArray(inner)){ visit(inner); return; }
+    if (looksLikeReceipt(d)){
+      const r = receiptFrom(d, source);
+      if (r.skippedItems) out.warnings.push(`Пропущено позиций без названия или цены: ${r.skippedItems}`);
+      out.receipts.push(r); return;
+    }
+    out.skipped++;
+  };
+  const flat = (list) => {
+    const groups = new Map();
+    for (const e of list){
+      const it = itemFrom(e); if (!it){ out.skipped++; continue; }
+      let storeRaw = pick(e, K.store) || ''; const store = detectStore(storeRaw);
+      const date = normDate(pick(e, K.date), pick(e, K.time));
+      const seller = String(pick(e, K.seller) || '');
+      const k = store + '|' + norm(storeRaw) + '|' + date + '|' + seller;
+      if (!groups.has(k)) groups.set(k, {store, storeName: store === 'other' ? String(storeRaw) : STORE[store].name, seller, date, number:'', total:null, items:[], source});
+      groups.get(k).items.push(it);
+    }
+    out.receipts.push(...groups.values());
+  };
+  visit(data);
+  return out;
+}
+function parseJSONText(text){
+  try { return {data: JSON.parse(text)}; }
+  catch(e){
+    let pos = null, m = String(e.message).match(/position (\d+)/);
+    if (m) pos = +m[1];
+    let where = '';
+    const lc = String(e.message).match(/line (\d+) column (\d+)/);
+    if (lc) where = `строка ${lc[1]}, символ ${lc[2]}`;
+    else if (pos != null){ const before = text.slice(0, pos); const line = before.split('\n').length; const col = pos - before.lastIndexOf('\n'); where = `строка ${line}, символ ${col}`; }
+    let hint = 'Проверьте запятые между элементами, кавычки вокруг названий и парные скобки { } и [ ].';
+    if (/Unexpected end/i.test(e.message)) hint = 'Похоже, файл обрезан: не хватает закрывающей скобки } или ].';
+    return {error: `Не получилось прочитать JSON${where ? ' (' + where + ')' : ''}. ${hint}`};
+  }
+}
+
+/* ================= Разбор текста чека (польские чеки) ================= */
+function parseReceiptText(text){
+  const lines = String(text).split(/\r?\n/).map(s => s.replace(/[\t\u00A0]+/g, ' ').replace(/ {2,}/g, ' ').trim()).filter(Boolean);
+  const r = {store: detectStore(text), storeName:'', seller:'', date:'', number:'', total:null, items:[]};
+  if (r.store !== 'other') r.storeName = STORE[r.store].name;
+  let m = text.match(/(20\d{2})[-.\/](\d{2})[-.\/](\d{2})(?:[ T,]+(\d{1,2}):(\d{2}))?/);
+  let tm = text.match(/\b([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?\b/);
+  if (m) r.date = `${m[1]}-${m[2]}-${m[3]}T${m[4] ? pad2(m[4]) + ':' + m[5] : tm ? pad2(tm[1]) + ':' + tm[2] : '00:00'}`;
+  else if ((m = text.match(/\b(\d{2})[-.\/](\d{2})[-.\/](20\d{2})(?:[ T,]+(\d{1,2}):(\d{2}))?/)))
+    r.date = `${m[3]}-${m[2]}-${m[1]}T${m[4] ? pad2(m[4]) + ':' + m[5] : tm ? pad2(tm[1]) + ':' + tm[2] : '00:00'}`;
+  if ((m = text.match(/(?:nr\s*(?:paragonu|wydr(?:uku)?\.?|trans(?:akcji)?\.?|dok\.?)|paragon\s*(?:fiskalny\s*)?nr|receipt\s*(?:no|nr|#))\s*[:.#]?\s*([A-Za-z0-9\/-]*\d[A-Za-z0-9\/-]*)/i))) r.number = m[1];
+  const P = '(-?\\d+[.,]\\d{2})';
+  const reFull = new RegExp(`^(.+?)\\s+(\\d+(?:[.,]\\d+)?)\\s*(?:szt\\.?|kg|op\\.?|l)?\\s*[x×*]\\s*${P}\\s*=?\\s*${P}\\s*[A-G]?$`, 'i');
+  const reNoName = new RegExp(`^(\\d+(?:[.,]\\d+)?)\\s*(?:szt\\.?|kg|op\\.?|l)?\\s*[x×*]\\s*${P}\\s*=?\\s*${P}\\s*[A-G]?$`, 'i');
+  const reDisc = new RegExp(`^(?:rabat|upust|obni[zż]ka|promocja|zni[zż]ka|kupon|lidl plus|moja biedronka|opust)\\b.*?(-\\s?\\d+[.,]\\d{2})`, 'i');
+  const reTotal = new RegExp(`^(?:suma|razem|do zap[łl]aty|total)(?!\\s*ptu)\\b[^\\d-]*${P}`, 'i');
+  const stop = /^(suma|sprzeda[żz]|ptu|razem|reszta|got[óo]wka|karta|nip|kasjer|kasa|nr|paragon|zap[łl]acono|p[łl]atno[śs][ćc]|rozliczenie|total|vat)/i;
+  let pending = null, inItems = false;
+  for (const line of lines){
+    if ((m = line.match(reTotal))){ r.total = num(m[1]); inItems = false; continue; }
+    if ((m = line.match(reDisc))){ const last = r.items[r.items.length - 1]; if (last){ last.sum = r2(last.sum + num(m[1].replace(/\s/g, ''))); last.price = r2(last.sum / last.qty); } continue; }
+    if ((m = line.match(reFull)) && !stop.test(m[1])){ add(m[1], m[2], m[3], m[4]); pending = null; continue; }
+    if ((m = line.match(reNoName)) && pending){ add(pending, m[1], m[2], m[3]); pending = null; continue; }
+    if (/paragon fiskalny/i.test(line)){ inItems = true; pending = null; continue; }
+    pending = (!stop.test(line) && /[a-ząćęłńóśźż]{2}/i.test(line) && !/\d+[.,]\d{2}\s*[A-G]?$/.test(line)) ? line : null;
+  }
+  if (!r.items.length){
+    // запасной вариант: «Название 7,49»
+    const reSimple = new RegExp(`^(.*[a-ząćęłńóśźż].*?)\\s+${P}\\s*(?:zł|pln)?\\s*[A-G]?$`, 'i');
+    for (const line of lines){ if ((m = line.match(reSimple)) && !stop.test(m[1]) && !reTotal.test(line)) add(m[1], 1, m[2], m[2]); }
+  }
+  function add(name, q, p, s){
+    const qty = num(q) || 1, price = num(p), sum = num(s);
+    if (price == null) return;
+    r.items.push({name: name.replace(/\s+[A-G]$/, '').trim(), qty, price, sum: sum != null ? sum : r2(price * qty)});
+  }
+  return r;
+}
+
+/* ================= Аналитика ================= */
+function canonName(raw){ return db.renames[norm(raw)] || raw; }
+function buildProducts(receipts){
+  const map = new Map();
+  for (const r of receipts){
+    for (const it of r.items){
+      const name = canonName(it.name), key = norm(name);
+      if (!map.has(key)) map.set(key, {key, name, raws:new Set(), buys:[]});
+      const p = map.get(key);
+      p.raws.add(it.name);
+      const qty = num(it.qty) || 1;
+      p.buys.push({date:r.date, store:r.store, storeName:r.storeName, seller:r.seller, price:r2(num(it.sum) / qty), qty, rid:r.id});
+    }
+  }
+  for (const p of map.values()){
+    p.buys.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    const prices = p.buys.map(b => b.price);
+    p.median = median(prices); p.min = Math.min(...prices); p.max = Math.max(...prices);
+    p.last = p.buys[p.buys.length - 1];
+    p.name = canonName([...p.raws].pop()) || p.name;
+  }
+  return [...map.values()];
+}
+function priceState(p, buy){
+  const b = buy || p.last;
+  if (p.buys.length < 3) return {cls:'few', label:'Мало данных', diff:null};
+  const diff = (b.price - p.median) / p.median;
+  if (diff <= CHEAP + EPS) return {cls:'cheap', label:`Дешевле на ${Math.round(-diff * 100)}%`, diff};
+  if (diff >= EXP - EPS) return {cls:'exp', label:`Дороже на ${Math.round(diff * 100)}%`, diff};
+  return {cls:'normal', label:'Обычная цена', diff};
+}
+function cycleInfo(p){
+  const thr = p.median * (1 + CHEAP) + EPS;
+  const disc = p.buys.filter(b => b.price <= thr);
+  const periods = [];
+  for (const b of disc){
+    const d = dayNum(b.date), cur = periods[periods.length - 1];
+    if (cur && d - cur.lastDay <= 10){ cur.lastDay = d; cur.end = b.date; cur.n++; }
+    else periods.push({startDay:d, lastDay:d, start:b.date, end:b.date, n:1});
+  }
+  const gaps = []; for (let i = 1; i < periods.length; i++) gaps.push(periods[i].startDay - periods[i-1].startDay);
+  return {periods, every: periods.length >= 3 ? Math.round(median(gaps)) : null};
+}
+
+/* ================= Демо-данные ================= */
+function demoReceipts(){
+  const P = [ // [товар, магазин, дней назад, цена, кол-во, продавец/название]
+    ['Mleko 2% 1 l','biedronka',80,3.49],['Mleko 2% 1 l','lidl',66,3.39],['Mleko 2% 1 l','biedronka',52,3.49],['Mleko 2% 1 l','lidl',38,3.59],['Mleko 2% 1 l','biedronka',24,3.49],['Mleko 2% 1 l','lidl',10,3.49],['Mleko 2% 1 l','biedronka',2,2.79,2],
+    ['Masło 82% 200 g','lidl',75,7.49],['Masło 82% 200 g','carrefour',60,7.99],['Masło 82% 200 g','lidl',45,7.29],['Masło 82% 200 g','carrefour',30,7.49],['Masło 82% 200 g','lidl',16,7.49],['Masło 82% 200 g','carrefour',3,8.99],
+    ['Chleb żytni 500 g','zabka',70,6.49],['Chleb żytni 500 g','biedronka',56,5.99],['Chleb żytni 500 g','zabka',41,6.29],['Chleb żytni 500 g','biedronka',27,5.99],['Chleb żytni 500 g','biedronka',13,6.09],['Chleb żytni 500 g','zabka',1,6.29],
+    ['Kawa ziarnista 1 kg','biedronka',88,49.99],['Kawa ziarnista 1 kg','biedronka',84,34.99],['Kawa ziarnista 1 kg','biedronka',70,49.99],['Kawa ziarnista 1 kg','biedronka',57,34.99],['Kawa ziarnista 1 kg','biedronka',54,34.99],['Kawa ziarnista 1 kg','biedronka',42,49.99],['Kawa ziarnista 1 kg','biedronka',29,34.99],['Kawa ziarnista 1 kg','biedronka',15,49.99],['Kawa ziarnista 1 kg','biedronka',5,47.99],
+    ['Jajka L 10 szt.','auchan',77,12.99],['Jajka L 10 szt.','lidl',63,12.49],['Jajka L 10 szt.','auchan',49,12.99],['Jajka L 10 szt.','lidl',35,13.49],['Jajka L 10 szt.','auchan',21,12.99],['Jajka L 10 szt.','lidl',6,11.49],
+    ['Banany (kg)','lidl',72,5.99,1.12],['Banany (kg)','carrefour',58,6.49,0.94],['Banany (kg)','biedronka',44,5.79,1.3],['Banany (kg)','lidl',31,5.99,1.05],['Banany (kg)','carrefour',17,5.99,0.88],['Banany (kg)','lidl',4,6.99,1.2],
+    ['Ser gouda 150 g','carrefour',68,6.99],['Ser gouda 150 g','auchan',47,7.29],['Ser gouda 150 g','carrefour',33,6.79],['Ser gouda 150 g','auchan',19,7.19],['Ser gouda 150 g','carrefour',8,6.99],
+    ['Woda mineralna 1,5 l','zabka',50,2.99,2],['Woda mineralna 1,5 l','biedronka',36,2.19,6],['Woda mineralna 1,5 l','zabka',22,2.99,2],['Woda mineralna 1,5 l','biedronka',9,2.29,6],
+    ['Filtry do kawy nr 4, 100 szt.','allegro',60,14.90,1,'KawaDom'],['Filtry do kawy nr 4, 100 szt.','allegro',12,13.90,1,'KawaDom'],
+    ['Kapsułki do zmywarki 60 szt.','allegro',85,54.99,1,'CleanShop'],['Kapsułki do zmywarki 60 szt.','allegro',45,52.99,1,'CleanShop'],['Kapsułki do zmywarki 60 szt.','allegro',7,59.99,1,'CleanShop'],
+    ['Pomidory (kg)','other',40,9.99,0.8,'Netto'],['Pomidory (kg)','other',20,8.99,0.75,'Netto'],['Pomidory (kg)','other',3,10.99,0.7,'Netto'],
+  ];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const groups = new Map();
+  for (const [name, store, ago, price, qty = 1, extra = ''] of P){
+    const d = new Date(today.getTime() - ago * DAY); d.setHours(10 + (ago % 9), (ago * 7) % 60);
+    const key = store + ago + extra;
+    if (!groups.has(key)) groups.set(key, {id:'demo' + groups.size, store, storeName: store === 'other' ? extra : STORE[store].name, seller: store === 'allegro' ? extra : '', date: localISO(d), number:'', items:[], demo:true});
+    groups.get(key).items.push({name, qty, price, sum: r2(price * qty)});
+  }
+  const list = [...groups.values()];
+  list.forEach(r => r.total = itemsSum(r));
+  return list;
+}
+
+/* ================= Отрисовка: общее ================= */
+const app = $('#app');
+let view = {filter:'all', stores:new Set(), q:''};
+let products = [], isDemo = false;
+function refreshData(){
+  isDemo = db.receipts.length === 0;
+  products = buildProducts(isDemo ? demoReceipts() : db.receipts);
+}
+function demoBanner(){
+  return isDemo ? `<div class="notice" role="note"><strong>Это демо-данные — цены выдуманы для примера.</strong> Они исчезнут, как только вы добавите первый чек. <a href="#/add">Добавить чек</a></div>` : '';
+}
+function backupHint(){
+  if (isDemo) return '';
+  if (fileSync.handle && fileSync.ok) return '';
+  const last = db.lastBackup || 0;
+  if (last >= db.lastChange) return '';
+  const days = last ? Math.floor((Date.now() - last) / DAY) : null;
+  if (days != null && days < 7) return '';
+  return `<div class="notice">Все данные хранятся только в этом браузере. ${days == null ? 'Резервная копия ещё не сохранялась.' : `Последняя копия — ${days} ${plural(days,'день','дня','дней')} назад.`} <a href="#/data">Сохранить копию на компьютер</a></div>`;
+}
+
+/* ================= Главная ================= */
+function sparkSVG(p){
+  const b = p.buys.slice(-12);
+  if (b.length < 2) return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="100" y2="15" stroke="var(--grid)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  const ps = b.map(x => x.price), lo = Math.min(...ps), hi = Math.max(...ps), span = hi - lo || 1;
+  const pts = b.map((x, i) => [i * 100 / (b.length - 1), 26 - (x.price - lo) / span * 22]);
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--spark)" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+function card(p, buy){
+  const st = priceState(p, buy), b = buy || p.last;
+  const delta = st.cls === 'cheap' || st.cls === 'exp' ? `<b>${st.label}</b>` : st.label;
+  return `<a class="card" href="#/p/${encodeURIComponent(p.key)}" aria-label="${esc(p.name)}, ${esc(money(b.price))}, ${esc(st.label)}">
+    <div class="card-name">${esc(p.name)}</div>
+    <span class="pad ${st.cls}">${money(b.price)}</span>
+    <div class="delta">${delta}${st.cls !== 'few' ? ` · обычно ${money(p.median)}` : ''}</div>
+    ${sparkSVG(p)}
+    <div class="card-foot">${chip(b.store, b.storeName)}<span>${dateRu(b.date)}</span>${b.store === 'allegro' && b.seller ? `<span class="seller">${esc(b.seller)}</span>` : ''}</div>
+  </a>`;
+}
+function storesPresent(){
+  const s = new Set(); for (const p of products) for (const b of p.buys) s.add(b.store);
+  return STORES.filter(x => s.has(x.id));
+}
+function renderHome(){
+  const present = storesPresent();
+  for (const s of [...view.stores]) if (!present.some(x => x.id === s)) view.stores.delete(s);
+  const fb = (id, label) => `<button class="fbtn" data-filter="${id}" aria-pressed="${view.filter === id}">${label}</button>`;
+  app.innerHTML = `${demoBanner()}${backupHint()}
+    <input class="search" type="search" id="q" placeholder="Поиск товара" aria-label="Поиск товара" value="${esc(view.q)}" autocomplete="off">
+    <div class="filters" role="group" aria-label="Фильтры">
+      ${fb('all', 'Все')}${fb('cheap', 'Дёшево')}${fb('exp', 'Дорого')}
+      ${present.length ? '<span class="sep" aria-hidden="true"></span>' : ''}
+      ${present.map(s => `<button class="fbtn" data-store="${s.id}" aria-pressed="${view.stores.has(s.id)}">${chip(s.id)}</button>`).join('')}
+    </div>
+    <div id="grid"></div>`;
+  $('#q').addEventListener('input', e => { view.q = e.target.value; renderGrid(); });
+  app.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { view.filter = b.dataset.filter; renderHome(); });
+  app.querySelectorAll('[data-store]').forEach(b => b.onclick = () => { const s = b.dataset.store; view.stores.has(s) ? view.stores.delete(s) : view.stores.add(s); renderHome(); });
+  renderGrid();
+}
+function renderGrid(){
+  const q = norm(view.q);
+  let list = [];
+  for (const p of products){
+    if (q && !norm(p.name).includes(q) && ![...p.raws].some(r => norm(r).includes(q))) continue;
+    let buy = p.last;
+    if (view.stores.size){
+      const inStores = p.buys.filter(b => view.stores.has(b.store));
+      if (!inStores.length) continue;
+      buy = inStores[inStores.length - 1];
+    }
+    const st = priceState(p, buy);
+    if (view.filter === 'cheap' && st.cls !== 'cheap') continue;
+    if (view.filter === 'exp' && st.cls !== 'exp') continue;
+    list.push({p, buy, st});
+  }
+  list.sort((a, b) => {
+    const fa = a.st.diff == null, fb = b.st.diff == null;
+    if (fa !== fb) return fa ? 1 : -1;
+    if (!fa && a.st.diff !== b.st.diff) return a.st.diff - b.st.diff;
+    return a.p.name.localeCompare(b.p.name, 'pl');
+  });
+  const g = $('#grid');
+  g.innerHTML = list.length
+    ? `<p class="muted small" style="margin:0 0 8px">${list.length} ${plural(list.length,'товар','товара','товаров')} · сначала самые выгодные относительно обычной цены</p><div class="grid">${list.map(x => card(x.p, x.buy)).join('')}</div>`
+    : `<div class="empty">Ничего не найдено. ${products.length ? 'Попробуйте другой фильтр.' : ''}</div>`;
+}
+
+/* ================= Страница товара ================= */
+function shapeSVG(shape, x, y, r, cls){
+  switch (shape){
+    case 'square':  return `<rect class="${cls}" x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}"/>`;
+    case 'triangle':return `<polygon class="${cls}" points="${x},${y-r*1.15} ${x+r*1.05},${y+r*.75} ${x-r*1.05},${y+r*.75}"/>`;
+    case 'tridown': return `<polygon class="${cls}" points="${x},${y+r*1.15} ${x+r*1.05},${y-r*.75} ${x-r*1.05},${y-r*.75}"/>`;
+    case 'diamond': return `<polygon class="${cls}" points="${x},${y-r*1.2} ${x+r*1.2},${y} ${x},${y+r*1.2} ${x-r*1.2},${y}"/>`;
+    case 'plus': { const a = r*1.15, b = r*.42; return `<polygon class="${cls}" points="${x-b},${y-a} ${x+b},${y-a} ${x+b},${y-b} ${x+a},${y-b} ${x+a},${y+b} ${x+b},${y+b} ${x+b},${y+a} ${x-b},${y+a} ${x-b},${y+b} ${x-a},${y+b} ${x-a},${y-b} ${x-b},${y-b}"/>`; }
+    case 'ring':    return `<circle class="${cls} ring" cx="${x}" cy="${y}" r="${r*.85}"/>`;
+    default:        return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`;
+  }
+}
+function legendHTML(ids){
+  return ids.map(id => { const s = STORE[id];
+    const shape = shapeSVG(s.shape, 13, 7, 4.5, `pt f-${id}${s.shape === 'ring' ? ' s-' + id : ''}`);
+    return `<span><svg viewBox="0 0 26 14" aria-hidden="true"><line x1="0" y1="7" x2="26" y2="7" class="s-${id}" stroke-width="2.25"/><g class="lg">${shape}</g></svg>${esc(s.name)}</span>`; }).join('');
+}
+function renderChart(p){
+  const wrap = $('#chart'); if (!wrap) return;
+  const W = Math.max(280, wrap.clientWidth - 12), H = W < 500 ? 220 : 280;
+  const L = 52, R = 14, T = 14, B = 28;
+  const ts = p.buys.map(b => dayNum(b.date));
+  let t0 = Math.min(...ts), t1 = Math.max(...ts); if (t0 === t1){ t0 -= 3; t1 += 3; }
+  let lo = p.min, hi = p.max; const padv = (hi - lo) * 0.12 || Math.max(hi * 0.08, 0.5); lo = Math.max(0, lo - padv); hi = hi + padv;
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const ticks = [...new Set([p.min, p.median, p.max].map(r2))];
+  let s = `<svg class="chart" id="chartsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="График цен по магазинам. Все значения есть в таблице ниже.">`;
+  for (const v of ticks){ s += `<line class="gridl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${esc(numStr(v))}</text>`; }
+  s += `<line class="medl" x1="${L}" x2="${W-R}" y1="${Y(p.median)}" y2="${Y(p.median)}"/>`;
+  const xt = [t0, Math.round((t0 + t1) / 2), t1];
+  xt.forEach((t, i) => { const d = new Date(t * DAY); s += `<text x="${X(t)}" y="${H-8}" text-anchor="${i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}">${pad2(d.getUTCDate())}.${pad2(d.getUTCMonth()+1)}</text>`; });
+  const byStore = new Map(); p.buys.forEach(b => { if (!byStore.has(b.store)) byStore.set(b.store, []); byStore.get(b.store).push(b); });
+  const pts = [];
+  for (const [st, list] of byStore){ if (list.length > 1) s += `<polyline class="ln s-${st}" points="${list.map(b => `${X(dayNum(b.date)).toFixed(1)},${Y(b.price).toFixed(1)}`).join(' ')}"/>`; }
+  for (const [st, list] of byStore){ for (const b of list){ const x = X(dayNum(b.date)), y = Y(b.price); pts.push({x, y, b}); s += shapeSVG(STORE[st].shape, x, y, 5, `pt f-${st}${STORE[st].shape === 'ring' ? ' s-' + st : ''}`); } }
+  s += `<circle class="hl" id="hl" r="9" cx="-20" cy="-20"/></svg>`;
+  wrap.innerHTML = s + `<div class="tip" id="tip" hidden></div><div class="legend">${legendHTML([...byStore.keys()])}<span><svg viewBox="0 0 26 14" aria-hidden="true"><line x1="0" y1="7" x2="26" y2="7" stroke="var(--muted)" stroke-dasharray="4 4"/></svg>обычная цена</span></div>`;
+  const svg = $('#chartsvg'), tip = $('#tip'), hl = $('#hl');
+  const show = (e) => {
+    const rect = svg.getBoundingClientRect(), mx = (e.clientX - rect.left) * W / rect.width, my = (e.clientY - rect.top) * H / rect.height;
+    let best = null, bd = 1e9; for (const q of pts){ const d = Math.hypot(q.x - mx, (q.y - my) * 0.6); if (d < bd){ bd = d; best = q; } }
+    if (!best || bd > 40){ tip.hidden = true; hl.setAttribute('cx', -20); return; }
+    const b = best.b;
+    tip.innerHTML = `<b>${money(b.price)}</b><br>${esc(dateRu(b.date))} · ${esc(storeLabel(b.store, b.storeName))}${b.seller ? ' · ' + esc(b.seller) : ''}`;
+    tip.hidden = false; hl.setAttribute('cx', best.x); hl.setAttribute('cy', best.y);
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = best.x + 6 - tw / 2; left = Math.max(4, Math.min(left, W + 12 - tw - 4));
+    let top = best.y + 8 - th - 12; if (top < 0) top = best.y + 8 + 14;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  };
+  svg.addEventListener('pointerdown', show);
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(e); });
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse'){ tip.hidden = true; hl.setAttribute('cx', -20); } });
+}
+function renderProduct(key){
+  const p = products.find(x => x.key === key);
+  if (!p){ app.innerHTML = `${demoBanner()}<p class="empty">Товар не найден. <a href="#/">На главную</a></p>`; return; }
+  const st = priceState(p), b = p.last, cyc = cycleInfo(p);
+  // где дешевле
+  const by = new Map(); p.buys.forEach(x => { const k = x.store === 'other' ? 'other:' + norm(x.storeName) : x.store; if (!by.has(k)) by.set(k, []); by.get(k).push(x); });
+  const rows = [...by.values()].map(list => ({store:list[0].store, storeName:list[0].storeName, med:median(list.map(x => x.price)), min:Math.min(...list.map(x => x.price)), last:list[list.length-1], n:list.length})).sort((a, c) => a.med - c.med);
+  let cycHTML;
+  if (p.buys.length < 3) cycHTML = `<p>Данных мало: нужно хотя бы 3 покупки, чтобы понять обычную цену.</p>`;
+  else if (cyc.every != null){
+    const lastStart = cyc.periods[cyc.periods.length - 1].startDay, next = new Date((lastStart + cyc.every) * DAY);
+    cycHTML = `<p><b>Скидка примерно раз в ${cyc.every} ${plural(cyc.every,'день','дня','дней')}</b> (медианный интервал между ${cyc.periods.length} периодами скидок).</p>
+      <p>Последний период начался ${dateRu(cyc.periods[cyc.periods.length-1].start)}; следующий можно ждать около ${pad2(next.getUTCDate())}.${pad2(next.getUTCMonth()+1)}.${next.getUTCFullYear()}.</p>`;
+  } else cycHTML = `<p>Данных мало: ${cyc.periods.length ? `найдено ${cyc.periods.length} ${plural(cyc.periods.length,'период','периода','периодов')} скидок` : 'периодов скидок пока нет'}, а для оценки цикла нужно хотя бы 3.</p>`;
+  // по дням
+  const days = [...p.buys].reverse();
+  const raws = [...p.raws];
+  app.innerHTML = `${demoBanner()}
+    <a class="btn back" href="#/">← Все товары</a>
+    <h1>${esc(p.name)}</h1>
+    <div class="lastline"><span class="pad ${st.cls}">${money(b.price)}</span><span><b>${esc(st.label)}</b>${st.cls !== 'few' ? ` · обычно ${money(p.median)}` : ''}</span></div>
+    <div class="card-foot" style="margin:0 0 4px">Последняя покупка: ${chip(b.store, b.storeName)}<span>${dateTimeRu(b.date)}</span>${b.seller ? `<span class="seller">продавец: ${esc(b.seller)}</span>` : ''}</div>
+    <div class="stats">
+      <div class="stat"><div class="k">Минимум</div><div class="v">${money(p.min)}</div></div>
+      <div class="stat"><div class="k">Обычная (медиана)</div><div class="v">${money(p.median)}</div></div>
+      <div class="stat"><div class="k">Максимум</div><div class="v">${money(p.max)}</div></div>
+    </div>
+    <h2>Цена по магазинам</h2>
+    <p class="muted small" style="margin:0 0 6px">Нажмите на точку, чтобы увидеть цену и дату.</p>
+    <div class="chart-wrap" id="chart"></div>
+    <h2>Где дешевле</h2>
+    <div class="tablewrap"><table><thead><tr><th>Магазин</th><th class="num">Обычно</th><th class="num">Мин.</th><th class="num">Последняя</th></tr></thead><tbody>
+      ${rows.map((r, i) => `<tr><td>${chip(r.store, r.storeName)}<div class="muted small">${r.n} ${plural(r.n,'покупка','покупки','покупок')}${i === 0 && rows.length > 1 ? ' · дешевле всего' : ''}</div></td><td class="num">${money(r.med)}</td><td class="num">${money(r.min)}</td><td class="num">${money(r.last.price)}<div class="muted small">${dateRu(r.last.date)}</div></td></tr>`).join('')}
+    </tbody></table></div>
+    <h2>Цикличность скидок</h2>
+    <div class="panel cycle">${cycHTML}<p class="muted small">Период скидки — покупки по цене хотя бы на 10% ниже обычной (${money(p.median * 0.9)} и дешевле), между которыми не больше 10 дней. Расчёт идёт только по вашим покупкам: скидки, когда вы ничего не покупали, здесь не видны.</p></div>
+    <h2>Все цены по дням</h2>
+    <div class="tablewrap"><table><thead><tr><th>Дата</th><th>Магазин</th><th class="num">Цена</th></tr></thead><tbody>
+      ${days.map(x => `<tr><td>${dateRu(x.date)}</td><td>${chip(x.store, x.storeName)}${x.seller ? `<div class="muted small seller">${esc(x.seller)}</div>` : ''}</td><td class="num">${money(x.price)}${x.qty !== 1 ? `<div class="muted small">× ${qtyStr(x.qty)}</div>` : ''}</td></tr>`).join('')}
+    </tbody></table></div>
+    <h2>Название</h2>
+    <p class="muted small" style="margin:0">В чеках встречается как: ${raws.map(r => `<code>${esc(r)}</code>`).join(', ')}</p>
+    <div class="actions">
+      <button class="btn" id="ren" ${isDemo ? 'disabled' : ''}>Переименовать</button>
+      <button class="btn" id="merge" ${isDemo ? 'disabled' : ''}>Объединить с другим товаром</button>
+      ${raws.some(r => db.renames[norm(r)]) && !isDemo ? '<button class="btn" id="unren">Вернуть названия из чеков</button>' : ''}
+    </div>
+    ${isDemo ? '<p class="muted small">Переименование доступно после добавления своих чеков.</p>' : ''}`;
+  renderChart(p);
+  if (!isDemo){
+    $('#ren').onclick = () => renameDialog(p);
+    $('#merge').onclick = () => mergeDialog(p);
+    const u = $('#unren'); if (u) u.onclick = () => { if (!confirm('Вернуть исходные названия из чеков? Если товары были объединены, они снова разделятся.')) return; raws.forEach(r => delete db.renames[norm(r)]); db.lastChange = Date.now(); save(); refreshData(); location.hash = '#/'; toast('Названия возвращены'); };
+  }
+}
+function setName(p, newName){
+  newName = newName.trim(); if (!newName) return;
+  for (const r of p.raws) db.renames[norm(r)] = newName;
+  // если новое имя совпадает с исходным названием другого товара — он тоже получает это имя
+  db.lastChange = Date.now(); save(); refreshData();
+  location.hash = '#/p/' + encodeURIComponent(norm(newName)); render();
+}
+function renameDialog(p){
+  const d = $('#dlg');
+  d.innerHTML = `<form method="dialog" id="rf"><h2 style="margin-top:0">Переименовать</h2>
+    <label class="f">Новое название<input id="rn" value="${esc(p.name)}" required maxlength="120"></label>
+    <p class="muted small">Если такое название уже есть у другого товара, они объединятся.</p>
+    <div class="actions"><button class="btn primary" value="ok">Сохранить</button><button class="btn" value="cancel" formnovalidate>Отмена</button></div></form>`;
+  d.showModal();
+  d.onclose = () => { if (d.returnValue === 'ok') setName(p, $('#rn').value); };
+}
+function mergeDialog(p){
+  const d = $('#dlg');
+  const others = products.filter(x => x.key !== p.key).sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+  d.innerHTML = `<h2 style="margin-top:0">Объединить «${esc(p.name)}» с…</h2>
+    <input class="search" id="mq" type="search" placeholder="Найти товар" aria-label="Найти товар">
+    <div class="plist" id="ml"></div>
+    <div class="actions"><button class="btn" id="mc">Отмена</button></div>`;
+  const list = () => { const q = norm($('#mq').value); $('#ml').innerHTML = others.filter(x => !q || norm(x.name).includes(q)).map(x => `<button data-k="${esc(x.key)}">${esc(x.name)} <span class="muted small">· ${x.buys.length} ${plural(x.buys.length,'покупка','покупки','покупок')}</span></button>`).join('') || '<p class="muted">Нет других товаров</p>'; };
+  list(); $('#mq').oninput = list; $('#mc').onclick = () => d.close();
+  $('#ml').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; const t = products.find(x => x.key === b.dataset.k);
+    if (confirm(`Объединить «${p.name}» с «${t.name}»? Все покупки будут под названием «${t.name}».`)){ d.close(); setName(p, t.name); toast('Товары объединены'); } };
+  d.onclose = null; d.showModal();
+}
+
+/* ================= Добавление ================= */
+let drafts = [];
+const CDN = {
+  pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+  pdfWorker:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+  ocr:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
+};
+function loadScript(src){ return new Promise((ok, fail) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => fail(new Error('Не удалось загрузить модуль распознавания. Проверьте интернет.')); document.head.appendChild(s); }); }
+function newDraft(r = {}, source = '', extra = {}){
+  const d = Object.assign({did:uid(), store:'other', storeName:'', seller:'', date:'', number:'', total:null, items:[], source, note:''}, r, extra);
+  if (d.store && !STORE[d.store]) d.store = detectStore(d.store);
+  d.items = (d.items || []).map(it => ({name:it.name || '', qty:num(it.qty) || 1, price:num(it.price), sum:num(it.sum)}));
+  if (!d.items.length) d.items.push({name:'', qty:1, price:null, sum:null});
+  return d;
+}
+function addFromData(data, source){
+  const res = receiptsFromData(data, source);
+  if (res.backup){ restoreBackup(data, source); return; }
+  if (!res.receipts.length){ addError(`${source ? source + ': ' : ''}в JSON не нашлось чеков с товарами. Нужны поля магазина, даты и список товаров (items) с названием и ценой. Пример формата — внизу страницы.`); return; }
+  res.receipts.forEach(r => drafts.push(newDraft(r, source, {note: res.warnings.join(' ')})));
+}
+function addFromText(text, source){
+  const t = text.trim(); if (!t) return;
+  if (/^[\[{]/.test(t)){
+    const p = parseJSONText(t);
+    if (p.error){ addError((source ? source + ': ' : '') + p.error); return; }
+    addFromData(p.data, source); return;
+  }
+  const r = parseReceiptText(t);
+  drafts.push(newDraft(r, source || 'текст', {note: r.items.length ? 'Распознано из текста — проверьте названия и цены.' : 'Товары в тексте не нашлись — заполните вручную.', rawText:t}));
+}
+let addErrors = [];
+function addError(msg){ addErrors.push(msg); }
+async function handleFiles(files){
+  addErrors = [];
+  for (const f of files){
+    const name = f.name || 'файл';
+    if (/json$/i.test(f.type) || /\.json$/i.test(name)){ addFromText(await f.text(), name); }
+    else if (/^text\//.test(f.type) || /\.txt$/i.test(name)){ addFromText(await f.text(), name); }
+    else if (/^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(name)){ drafts.push(newDraft({store:''}, name, {file:f, url:URL.createObjectURL(f), kind:'image', note:'Фото чека: нажмите «Распознать текст» или перепишите товары вручную.'})); }
+    else if (/pdf$/i.test(f.type) || /\.pdf$/i.test(name)){ drafts.push(newDraft({store:''}, name, {file:f, url:URL.createObjectURL(f), kind:'pdf', note:'PDF: нажмите «Прочитать PDF» или перепишите товары вручную.'})); }
+    else addError(`${name}: такой тип файла не поддерживается. Подходят JSON, TXT, фото и PDF.`);
+  }
+  renderAdd();
+}
+async function recognize(d){
+  const box = document.querySelector(`[data-did="${d.did}"] .rec-status`);
+  const say = t => { if (box) box.textContent = t; };
+  try {
+    let text = '';
+    if (d.kind === 'pdf'){
+      say('Загружаю модуль чтения PDF…');
+      await loadScript(CDN.pdf);
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN.pdfWorker;
+      const pdf = await window.pdfjsLib.getDocument({data: new Uint8Array(await d.file.arrayBuffer())}).promise;
+      for (let i = 1; i <= pdf.numPages; i++){
+        say(`Читаю страницу ${i} из ${pdf.numPages}…`);
+        const tc = await (await pdf.getPage(i)).getTextContent();
+        const rows = new Map();
+        for (const it of tc.items){ const y = Math.round(it.transform[5] / 3); if (!rows.has(y)) rows.set(y, []); rows.get(y).push({x: it.transform[4], s: it.str}); }
+        text += [...rows.entries()].sort((a, b) => b[0] - a[0]).map(([, r]) => r.sort((a, b) => a.x - b.x).map(x => x.s).join(' ')).join('\n') + '\n';
+      }
+      if (!text.trim()) throw new Error('В PDF нет текстового слоя (это скан). Сохраните страницу как фото и распознайте его.');
+    } else {
+      say('Загружаю модуль распознавания (около 10 МБ, один раз)…');
+      await loadScript(CDN.ocr);
+      let failed = null;
+      const fail = new Promise((_, no) => { failed = no; setTimeout(() => no(new Error('Распознавание не ответило за 3 минуты. Проверьте интернет или перепишите товары вручную.')), 180000); });
+      const work = (async () => {
+        const w = await window.Tesseract.createWorker('pol', 1, {
+          logger: m => { if (m.status === 'recognizing text') say(`Распознаю… ${Math.round(m.progress * 100)}%`); else if (/loading/.test(m.status)) say('Загружаю данные для польского языка…'); },
+          errorHandler: e => failed(new Error('Не удалось загрузить модуль распознавания: ' + (e && e.message || e)))
+        });
+        try { return (await w.recognize(d.file)).data.text; } finally { w.terminate(); }
+      })();
+      text = await Promise.race([work, fail]);
+    }
+    const r = parseReceiptText(text);
+    for (const k of ['date', 'number', 'total']) if (!d[k] && r[k] != null && r[k] !== '') d[k] = r[k];
+    if ((!d.store || d.store === 'other') && r.store !== 'other'){ d.store = r.store; d.storeName = r.storeName; }
+    if (r.items.length) d.items = r.items;
+    d.rawText = text;
+    d.note = r.items.length ? `Распознано позиций: ${r.items.length}. Обязательно сверьте с фото — распознавание ошибается.` : 'Товары распознать не удалось — перепишите их вручную или скопируйте текст с фото (на iPhone: долгое нажатие на текст на фото).';
+    renderDraft(d);
+  } catch(e){ say(e.message || String(e)); const b = document.querySelector(`[data-did="${d.did}"] [data-act=rec]`); if (b) b.disabled = false; }
+}
+function draftHTML(d){
+  const opts = (d.store ? '' : '<option value="" selected>— выберите —</option>') + STORES.map(s => `<option value="${s.id}" ${d.store === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+  const dup = draftValid(d).ok ? findDup(cleanReceipt(draftToReceipt(d)) || {}) : null;
+  return `<div class="draft-head"><b>${esc(d.source || 'Новый чек')}</b><button class="btn small danger" data-act="drop">Убрать</button></div>
+    ${d.note ? `<p class="muted small" style="margin:6px 0">${esc(d.note)}</p>` : ''}
+    ${d.url ? `<div class="preview">${d.kind === 'image' ? `<a href="${d.url}" target="_blank" rel="noopener"><img src="${d.url}" alt="Фото чека ${esc(d.source)}"></a>` : `<a class="btn small" href="${d.url}" target="_blank" rel="noopener">Открыть PDF</a>`}
+      <div class="actions"><button class="btn small" data-act="rec">${d.kind === 'pdf' ? 'Прочитать PDF' : 'Распознать текст'}</button></div>
+      <p class="muted small rec-status">Распознавание работает в браузере, чек никуда не отправляется; один раз загружается модуль с cdn.jsdelivr.net.</p></div>` : ''}
+    ${d.rawText ? `<details><summary class="small">Распознанный текст</summary><pre>${esc(d.rawText)}</pre></details>` : ''}
+    <div class="fields">
+      <label class="f">Магазин<select data-f="store">${opts}</select></label>
+      ${d.store === 'other' ? `<label class="f">Название магазина<input data-f="storeName" value="${esc(d.storeName)}" placeholder="например, Netto"></label>` : ''}
+      ${d.store === 'allegro' ? `<label class="f">Продавец на Allegro<input data-f="seller" value="${esc(d.seller)}" placeholder="ник продавца"></label>` : ''}
+      <label class="f wide">Дата и время<input type="datetime-local" data-f="date" value="${esc(d.date)}"></label>
+      <label class="f">Номер чека<input data-f="number" value="${esc(d.number)}" placeholder="если есть"></label>
+      <label class="f">Итог чека, zł<input data-f="total" inputmode="decimal" value="${esc(numStr(d.total))}" placeholder="0,00"></label>
+    </div>
+    <div class="items">${d.items.map((it, i) => `<div class="irow" data-i="${i}">
+      <label class="ilabel iname">Товар<input data-f="name" value="${esc(it.name)}" placeholder="название"></label>
+      <label class="ilabel">Кол-во<input data-f="qty" inputmode="decimal" value="${esc(qtyStr(it.qty))}"></label>
+      <label class="ilabel">Цена<input data-f="price" inputmode="decimal" value="${esc(numStr(it.price))}" placeholder="0,00"></label>
+      <label class="ilabel">Сумма<input data-f="sum" inputmode="decimal" value="${esc(numStr(it.sum))}" placeholder="0,00"></label>
+      <button class="btn small del" data-act="delitem" aria-label="Удалить строку ${i + 1}">✕</button></div>`).join('')}</div>
+    <div class="actions"><button class="btn small" data-act="additem">+ товар</button></div>
+    <div class="check" aria-live="polite">${checkHTML(d, dup)}</div>`;
+}
+function checkHTML(d, dup){
+  const s = r2(d.items.reduce((a, it) => a + (num(it.sum) || 0), 0));
+  const n = d.items.filter(it => it.name && num(it.price) != null).length;
+  let out = `Товаров: ${n}, сумма позиций ${money(s)}. `;
+  if (d.total == null) out += `<span class="muted">Итог чека не указан — сверить не с чем.</span>`;
+  else if (Math.abs(s - d.total) <= 0.011) out += `<span class="okc">✓ Совпадает с итогом чека ${money(d.total)}.</span>`;
+  else out += `<span class="err">Не сходится с итогом ${money(d.total)}: разница ${money(Math.abs(d.total - s))}. Проверьте позиции и скидки.</span>`;
+  const v = draftValid(d);
+  if (!v.ok) out += `<div class="err">${esc(v.msg)}</div>`;
+  if (dup) out += `<div class="err">Такой чек уже есть (${esc(storeLabel(dup.store, dup.storeName))}, ${esc(dateTimeRu(dup.date))}) — при сохранении он будет пропущен.</div>`;
+  return out;
+}
+function draftValid(d){
+  if (!d.store) return {ok:false, msg:'Выберите магазин.'};
+  if (d.store === 'other' && !d.storeName.trim()) return {ok:false, msg:'Укажите название магазина.'};
+  if (!d.date) return {ok:false, msg:'Укажите дату и время покупки.'};
+  if (!d.items.some(it => it.name.trim() && num(it.price) != null)) return {ok:false, msg:'Добавьте хотя бы один товар с ценой.'};
+  return {ok:true};
+}
+function draftToReceipt(d){ return {store:d.store, storeName:d.storeName, seller:d.seller, date:d.date, number:d.number, total:d.total, items:d.items.filter(it => it.name.trim() && num(it.price) != null), source:d.source}; }
+function renderDraft(d){ const el = document.querySelector(`.draft[data-did="${d.did}"]`); if (el) el.innerHTML = draftHTML(d); updateSaveBar(); }
+function updateSaveBar(){
+  const b = $('#saveall'); if (!b) return;
+  const ok = drafts.filter(d => draftValid(d).ok).length;
+  b.disabled = !ok; b.textContent = drafts.length > 1 ? `Сохранить чеки (${ok} из ${drafts.length})` : 'Сохранить чек';
+}
+function renderAdd(){
+  app.innerHTML = `<h1>Добавить чек</h1>
+    ${addErrors.map(e => `<p class="err" role="alert">${esc(e)}</p>`).join('')}
+    <label class="drop" id="drop"><input type="file" id="files" multiple accept=".json,application/json,.txt,text/plain,image/*,.pdf,application/pdf" hidden>
+      <b>Выбрать файлы</b><span class="muted small">JSON (можно несколько), фото или PDF чека</span></label>
+    <h2>Вставить текст</h2>
+    <textarea id="paste" placeholder="Вставьте JSON или текст чека (на iPhone: откройте фото чека, нажмите и удерживайте текст → «Выбрать всё» → «Скопировать»)"></textarea>
+    <div class="actions"><button class="btn" id="parse">Разобрать</button><button class="btn" id="manual">Ввести вручную</button></div>
+    <div id="drafts">${drafts.map(d => `<div class="draft" data-did="${d.did}">${draftHTML(d)}</div>`).join('')}</div>
+    ${drafts.length ? `<div class="savebar"><button class="btn primary" id="saveall"></button><button class="btn" id="clearall">Очистить</button></div>` : ''}
+    <h2>Формат JSON</h2>
+    <p class="muted small">Подойдут разные названия полей (польские, английские, русские). Минимальный вариант:</p>
+    <pre>${esc(JSON.stringify({store:'Lidl', date:'2026-12-12T18:40', number:'1234/56', total:10.48, items:[{name:'Mleko 2% 1 l', qty:2, price:3.49, sum:6.98}, {name:'Banany', qty:0.584, price:5.99, sum:3.50}]}, null, 2))}</pre>
+    <p class="muted small">Для Allegro добавьте <code>"seller": "ник продавца"</code>. Можно положить несколько чеков в массив <code>[ … ]</code>. Скидку по строке можно указать в <code>discount</code> или сразу итоговой суммой в <code>sum</code>.</p>`;
+  updateSaveBar();
+  const inp = $('#files'), drop = $('#drop');
+  inp.onchange = () => { handleFiles([...inp.files]); };
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); handleFiles([...e.dataTransfer.files]); });
+  $('#parse').onclick = () => { addErrors = []; const t = $('#paste').value; if (!t.trim()){ addErrors.push('Поле пустое — вставьте JSON или текст чека.'); } else addFromText(t, ''); renderAdd(); };
+  $('#manual').onclick = () => { addErrors = []; drafts.push(newDraft({store:'', date: localISO(new Date())}, 'Новый чек')); renderAdd(); };
+  const sa = $('#saveall'); if (sa) sa.onclick = saveDrafts;
+  const ca = $('#clearall'); if (ca) ca.onclick = () => { if (confirm('Убрать все несохранённые чеки?')){ drafts = []; addErrors = []; renderAdd(); } };
+  const box = $('#drafts');
+  box.addEventListener('input', onDraftInput);
+  box.addEventListener('change', e => { if (e.target.dataset.f === 'store'){ const d = draftOf(e.target); d.store = e.target.value; d.storeName = d.store === 'other' || !d.store ? '' : STORE[d.store].name; renderDraft(d); } });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const d = draftOf(b), act = b.dataset.act;
+    if (act === 'drop'){ drafts = drafts.filter(x => x !== d); renderAdd(); }
+    else if (act === 'additem'){ d.items.push({name:'', qty:1, price:null, sum:null}); renderDraft(d); const rows = document.querySelectorAll(`.draft[data-did="${d.did}"] .irow`); rows[rows.length-1].querySelector('input').focus(); }
+    else if (act === 'delitem'){ d.items.splice(+b.closest('.irow').dataset.i, 1); if (!d.items.length) d.items.push({name:'', qty:1, price:null, sum:null}); renderDraft(d); }
+    else if (act === 'rec'){ b.disabled = true; recognize(d); }
+  });
+}
+function draftOf(el){ const did = el.closest('.draft').dataset.did; return drafts.find(d => d.did === did); }
+function onDraftInput(e){
+  const el = e.target, f = el.dataset.f; if (!f || f === 'store') return;
+  const d = draftOf(el), row = el.closest('.irow');
+  if (row){
+    const it = d.items[+row.dataset.i];
+    if (f === 'name') it.name = el.value;
+    else { it[f] = f === 'qty' ? (num(el.value) || 1) : num(el.value);
+      if (f === 'qty' || f === 'price'){ if (it.price != null){ it.sum = r2(it.price * (it.qty || 1)); row.querySelector('[data-f="sum"]').value = numStr(it.sum); } } }
+  } else if (f === 'total') d.total = num(el.value);
+  else d[f] = el.value;
+  const dupR = draftValid(d).ok ? findDup(cleanReceipt(draftToReceipt(d)) || {}) : null;
+  el.closest('.draft').querySelector('.check').innerHTML = checkHTML(d, dupR);
+  updateSaveBar();
+}
+function saveDrafts(){
+  let added = 0, dups = 0; const keep = [];
+  for (const d of drafts){
+    if (!draftValid(d).ok){ keep.push(d); continue; }
+    const r = cleanReceipt(draftToReceipt(d));
+    if (!r){ keep.push(d); continue; }
+    if (findDup(r)){ dups++; continue; }
+    db.receipts.push(r); added++;
+    if (d.url) URL.revokeObjectURL(d.url);
+  }
+  if (added){ db.lastChange = Date.now(); if (!save()) return; }
+  drafts = keep; addErrors = [];
+  refreshData();
+  const msg = [added ? `Сохранено: ${added} ${plural(added,'чек','чека','чеков')}` : '', dups ? `пропущено дублей: ${dups}` : '', keep.length ? `не сохранено с ошибками: ${keep.length}` : ''].filter(Boolean).join(', ');
+  toast(msg || 'Нечего сохранять');
+  if (!keep.length) location.hash = '#/'; else renderAdd();
+}
+
+/* ================= Чеки ================= */
+function renderReceipts(){
+  const list = [...db.receipts].sort((a, b) => a.date < b.date ? 1 : -1);
+  app.innerHTML = `<h1>Чеки</h1>
+    ${list.length ? `<p class="muted small">${list.length} ${plural(list.length,'чек','чека','чеков')}, всего ${money(list.reduce((a, r) => a + (r.total ?? itemsSum(r)), 0))}</p>` : `<div class="notice">Своих чеков пока нет — на главной показаны демо-данные. <a href="#/add">Добавить чек</a></div>`}
+    <div class="rlist">${list.map(r => `<details class="rcard"><summary>${chip(r.store, r.storeName)}${r.seller ? `<span class="muted small seller">${esc(r.seller)}</span>` : ''}<span>${dateTimeRu(r.date)}</span><span class="tot">${money(r.total ?? itemsSum(r))}</span></summary>
+      <p class="muted small" style="margin:0 0 6px">${r.number ? 'Чек № ' + esc(r.number) + ' · ' : ''}${r.items.length} ${plural(r.items.length,'позиция','позиции','позиций')}${r.source ? ' · ' + esc(r.source) : ''}</p>
+      <div class="tablewrap"><table><tbody>${r.items.map(it => `<tr><td>${esc(it.name)}${it.qty !== 1 ? `<div class="muted small">${qtyStr(it.qty)} × ${money(it.price)}</div>` : ''}</td><td class="num">${money(it.sum)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="actions"><button class="btn danger" data-del="${esc(r.id)}">Удалить чек</button></div></details>`).join('')}</div>`;
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const r = db.receipts.find(x => x.id === b.dataset.del); if (!r) return;
+    if (!confirm(`Удалить чек ${storeLabel(r.store, r.storeName)} от ${dateTimeRu(r.date)} на ${money(r.total ?? itemsSum(r))}?\nЭто нельзя отменить (если нет резервной копии).`)) return;
+    db.receipts = db.receipts.filter(x => x !== r); db.lastChange = Date.now(); save(); refreshData(); renderReceipts(); toast('Чек удалён');
+  });
+}
+
+/* ================= Данные: копия, восстановление, автосохранение ================= */
+const fileSync = {supported: 'showSaveFilePicker' in window, handle:null, ok:false, err:''};
+function idb(){ return new Promise((ok, fail) => { const r = indexedDB.open('pochem', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error); }); }
+async function idbGet(k){ const d = await idb(); return new Promise(ok => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); }
+async function idbSet(k, v){ const d = await idb(); return new Promise(ok => { const t = d.transaction('kv', 'readwrite'); v == null ? t.objectStore('kv').delete(k) : t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = ok; }); }
+async function autosaveInit(){
+  if (!fileSync.supported) return;
+  try { fileSync.handle = await idbGet('autosave'); if (fileSync.handle) fileSync.ok = (await fileSync.handle.queryPermission({mode:'readwrite'})) === 'granted'; } catch(e){}
+}
+let autosaveTimer = null;
+function autosaveWrite(){
+  if (!fileSync.handle || !fileSync.ok) return;
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(async () => {
+    try { const w = await fileSync.handle.createWritable(); await w.write(JSON.stringify(backupObject(), null, 1)); await w.close(); db.lastBackup = Date.now(); localStorage.setItem(KEY, JSON.stringify(db)); fileSync.err = ''; }
+    catch(e){ fileSync.ok = false; fileSync.err = 'Не удалось записать файл: ' + e.message; }
+  }, 400);
+}
+async function downloadBackup(){
+  const name = `pochem-kopia-${new Date().toISOString().slice(0, 10)}.json`;
+  const blob = new Blob([JSON.stringify(backupObject(), null, 1)], {type:'application/json'});
+  const file = new File([blob], name, {type:'application/json'});
+  const mobile = matchMedia('(pointer:coarse)').matches;
+  if (mobile && navigator.canShare && navigator.canShare({files:[file]})){
+    try { await navigator.share({files:[file], title:name}); } catch(e){ if (e.name === 'AbortError') return; }
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  db.lastBackup = Date.now(); save(true); toast('Копия сохранена: ' + name);
+}
+function restoreBackup(data, source){
+  const res = receiptsFromData(data, source);
+  let added = 0, dups = 0;
+  for (const r of res.receipts){ if (findDup(r)){ dups++; continue; } if (db.receipts.some(x => x.id === r.id)) r.id = uid(); db.receipts.push(r); added++; }
+  if (res.renames) for (const [k, v] of Object.entries(res.renames)) if (typeof v === 'string') db.renames[norm(k)] = v;
+  db.lastChange = Date.now(); save(); refreshData();
+  toast(`Из копии добавлено чеков: ${added}${dups ? `, уже были: ${dups}` : ''}`);
+  location.hash = '#/';
+}
+function renderData(){
+  const size = (localStorage.getItem(KEY) || '').length;
+  const v1 = v1Info || {found:false};
+  app.innerHTML = `<h1>Данные</h1>
+    <div class="panel"><b>Где хранятся данные</b>
+      <p class="small">Только в этом браузере на этом устройстве (localStorage), никуда не отправляются. Сейчас: ${db.receipts.length} ${plural(db.receipts.length,'чек','чека','чеков')}, около ${Math.ceil(size / 1024)} КБ.
+      Данные остаются после перезагрузки и закрытия вкладки. Но если очистить данные Safari, удалить значок с экрана «Домой» или открыть сайт в другом браузере — их там не будет. Поэтому храните копию на компьютере.</p>
+      <p class="small muted" id="persist"></p></div>
+    <h2>Резервная копия</h2>
+    <p class="small muted">${db.lastBackup ? 'Последняя копия: ' + dateTimeRu(localISO(new Date(db.lastBackup))) : 'Копия ещё не сохранялась.'}</p>
+    <div class="actions">
+      <button class="btn primary" id="dl" ${db.receipts.length ? '' : 'disabled'}>Скачать копию (JSON)</button>
+      <label class="btn">Восстановить из копии<input type="file" id="rest" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="small muted">Восстановление добавляет чеки из файла к текущим и пропускает те, что уже есть, — ничего не стирает.</p>
+    <p class="err" id="resterr" role="alert"></p>
+    ${fileSync.supported ? `<h2>Автосохранение в файл</h2>
+      <p class="small">На компьютере (Chrome, Edge) можно выбрать файл, и сайт будет сам записывать в него все данные после каждого изменения.</p>
+      <p class="small ${fileSync.err ? 'err' : 'muted'}">${fileSync.err ? esc(fileSync.err) : fileSync.handle ? (fileSync.ok ? `Включено: ${esc(fileSync.handle.name)}` : `Файл выбран (${esc(fileSync.handle.name)}), но браузер просит разрешение заново.`) : 'Выключено.'}</p>
+      <div class="actions">
+        ${fileSync.handle && !fileSync.ok ? '<button class="btn primary" id="fsperm">Разрешить запись</button>' : ''}
+        <button class="btn" id="fspick">${fileSync.handle ? 'Выбрать другой файл' : 'Выбрать файл'}</button>
+        ${fileSync.handle ? '<button class="btn" id="fsoff">Выключить</button>' : ''}
+      </div>` : ''}
+    <h2>Старые данные (pochem.v1)</h2>
+    <div class="panel small">${!v1.found ? 'В этом браузере старых данных pochem.v1 нет.' :
+      v1.error ? `<span class="err">${esc(v1.error)}</span> Старые данные не тронуты — можно скачать их как есть.` :
+      `Перенесено чеков: ${v1.receipts || 0}${v1.dups ? `, уже были: ${v1.dups}` : ''}${v1.skipped ? `, не распознано записей: ${v1.skipped}` : ''}. Исходная запись pochem.v1 не удаляется.`}
+      ${v1.found ? '<div class="actions"><button class="btn" id="v1dl">Скачать pochem.v1 как есть</button>' + (v1.migrated ? '' : '') + '</div>' : ''}</div>`;
+  if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const el = $('#persist'); if (el) el.textContent = p ? 'Браузер пометил хранилище как постоянное — он не будет очищать его сам.' : 'Браузер может очистить хранилище при нехватке места — сохраняйте копию.'; });
+  $('#dl').onclick = downloadBackup;
+  $('#rest').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const p = parseJSONText(await f.text());
+    if (p.error){ $('#resterr').textContent = f.name + ': ' + p.error; return; }
+    if (!p.data || p.data.app !== 'pochem'){ const res = receiptsFromData(p.data, f.name); if (!res.receipts.length){ $('#resterr').textContent = f.name + ': это не похоже на копию «Почём» — чеков в файле не нашлось.'; return; } }
+    restoreBackup(p.data, f.name);
+  };
+  const v1b = $('#v1dl'); if (v1b) v1b.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([localStorage.getItem(KEY_V1) || ''], {type:'application/json'})); a.download = 'pochem-v1.json'; a.click(); };
+  if (fileSync.supported){
+    $('#fspick').onclick = async () => { try { const h = await window.showSaveFilePicker({suggestedName:'pochem-dannye.json', types:[{description:'JSON', accept:{'application/json':['.json']}}]}); fileSync.handle = h; fileSync.ok = true; fileSync.err = ''; await idbSet('autosave', h); autosaveWrite(); setTimeout(renderData, 600); toast('Автосохранение включено'); } catch(e){ if (e.name !== 'AbortError') toast(e.message); } };
+    const pb = $('#fsperm'); if (pb) pb.onclick = async () => { fileSync.ok = (await fileSync.handle.requestPermission({mode:'readwrite'})) === 'granted'; if (fileSync.ok) autosaveWrite(); renderData(); };
+    const ob = $('#fsoff'); if (ob) ob.onclick = async () => { fileSync.handle = null; fileSync.ok = false; await idbSet('autosave', null); renderData(); };
+  }
+}
+
+/* ================= Маршруты ================= */
+let lastRoute = '', homeScroll = 0;
+function render(){
+  const h = location.hash || '#/';
+  if (lastRoute === '#/' && h !== '#/') homeScroll = scrollY;
+  const dlg = $('#dlg'); if (dlg.open) dlg.close();
+  if (h.startsWith('#/p/')) renderProduct(decodeURIComponent(h.slice(4)));
+  else if (h === '#/add') renderAdd();
+  else if (h === '#/receipts') renderReceipts();
+  else if (h === '#/data') renderData();
+  else renderHome();
+  document.querySelectorAll('header.top .btn').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === h));
+  scrollTo(0, h === '#/' && lastRoute.startsWith('#/p/') ? homeScroll : 0);
+  lastRoute = h;
+}
+let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { const h = location.hash; if (h.startsWith('#/p/')){ const p = products.find(x => x.key === decodeURIComponent(h.slice(4))); if (p) renderChart(p); } }, 150); });
+addEventListener('hashchange', render);
+addEventListener('storage', e => { if (e.key === KEY){ load(); refreshData(); render(); } });
+load(); refreshData(); render();
+autosaveInit().then(() => { if (location.hash === '#/data') renderData(); });
+</script>
+</body>
+</html>
