@@ -800,10 +800,26 @@ async function handleFiles(files){
     if (/json$/i.test(f.type) || /\.json$/i.test(name)){ addFromText(await f.text(), name); }
     else if (/^text\//.test(f.type) || /\.txt$/i.test(name)){ addFromText(await f.text(), name); }
     else if (/^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(name)){ drafts.push(newDraft({store:''}, name, {file:f, url:URL.createObjectURL(f), kind:'image', note:'Фото чека: нажмите «Распознать текст» или перепишите товары вручную.'})); }
-    else if (/pdf$/i.test(f.type) || /\.pdf$/i.test(name)){ drafts.push(newDraft({store:''}, name, {file:f, url:URL.createObjectURL(f), kind:'pdf', note:'PDF: нажмите «Прочитать PDF» или перепишите товары вручную.'})); }
+    else if (/pdf$/i.test(f.type) || /\.pdf$/i.test(name)){ drafts.push(newDraft({store:''}, name, {file:f, url:URL.createObjectURL(f), kind:'pdf', note:'PDF: нажмите «Прочитать PDF». Если в PDF только картинка чека, она будет распознана как фото.'})); }
     else addError(`${name}: такой тип файла не поддерживается. Подходят JSON, TXT, фото и PDF.`);
   }
   renderAdd();
+}
+async function ocr(images, say){
+  say('Загружаю модуль распознавания (около 10 МБ, один раз)…');
+  await loadScript(CDN.ocr);
+  let failed = null;
+  const fail = new Promise((_, no) => { failed = no; setTimeout(() => no(new Error('Распознавание не ответило за 3 минуты. Проверьте интернет или перепишите товары вручную.')), 180000 * images.length); });
+  const work = (async () => {
+    let page = 0;
+    const w = await window.Tesseract.createWorker('pol', 1, {
+      logger: m => { if (m.status === 'recognizing text') say(`Распознаю${images.length > 1 ? ` страницу ${page} из ${images.length}` : ''}… ${Math.round(m.progress * 100)}%`); else if (/loading/.test(m.status)) say('Загружаю данные для польского языка…'); },
+      errorHandler: e => failed(new Error('Не удалось загрузить модуль распознавания: ' + (e && e.message || e)))
+    });
+    try { let out = ''; for (const img of images){ page++; out += (await w.recognize(img)).data.text + '\n'; } return out; }
+    finally { w.terminate(); }
+  })();
+  return Promise.race([work, fail]);
 }
 async function recognize(d){
   const box = document.querySelector(`[data-did="${d.did}"] .rec-status`);
@@ -815,27 +831,32 @@ async function recognize(d){
       await loadScript(CDN.pdf);
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN.pdfWorker;
       const pdf = await window.pdfjsLib.getDocument({data: new Uint8Array(await d.file.arrayBuffer())}).promise;
+      const pages = [];
       for (let i = 1; i <= pdf.numPages; i++){
         say(`Читаю страницу ${i} из ${pdf.numPages}…`);
-        const tc = await (await pdf.getPage(i)).getTextContent();
+        const page = await pdf.getPage(i); pages.push(page);
+        const tc = await page.getTextContent();
         const rows = new Map();
         for (const it of tc.items){ const y = Math.round(it.transform[5] / 3); if (!rows.has(y)) rows.set(y, []); rows.get(y).push({x: it.transform[4], s: it.str}); }
         text += [...rows.entries()].sort((a, b) => b[0] - a[0]).map(([, r]) => r.sort((a, b) => a.x - b.x).map(x => x.s).join(' ')).join('\n') + '\n';
       }
-      if (!text.trim()) throw new Error('В PDF нет текстового слоя (это скан). Сохраните страницу как фото и распознайте его.');
+      // Нет текстового слоя (PDF-картинка или скан) — рисуем страницы и распознаём как фото
+      if ((text.match(/[a-ząćęłńóśźż]/ig) || []).length < 15 || !/\d+[.,]\d{2}/.test(text)){
+        say('В PDF нет текста, только картинка — распознаю страницы как фото…');
+        const images = [];
+        for (const page of pages){
+          const base = page.getViewport({scale: 1});
+          const scale = Math.min(3, Math.max(1.5, 2200 / Math.max(base.width, base.height) * 1.2));
+          const vp = page.getViewport({scale});
+          const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+          await page.render({canvasContext: ctx, viewport: vp}).promise;
+          images.push(c);
+        }
+        text = await ocr(images, say);
+      }
     } else {
-      say('Загружаю модуль распознавания (около 10 МБ, один раз)…');
-      await loadScript(CDN.ocr);
-      let failed = null;
-      const fail = new Promise((_, no) => { failed = no; setTimeout(() => no(new Error('Распознавание не ответило за 3 минуты. Проверьте интернет или перепишите товары вручную.')), 180000); });
-      const work = (async () => {
-        const w = await window.Tesseract.createWorker('pol', 1, {
-          logger: m => { if (m.status === 'recognizing text') say(`Распознаю… ${Math.round(m.progress * 100)}%`); else if (/loading/.test(m.status)) say('Загружаю данные для польского языка…'); },
-          errorHandler: e => failed(new Error('Не удалось загрузить модуль распознавания: ' + (e && e.message || e)))
-        });
-        try { return (await w.recognize(d.file)).data.text; } finally { w.terminate(); }
-      })();
-      text = await Promise.race([work, fail]);
+      text = await ocr([d.file], say);
     }
     const r = parseReceiptText(text);
     for (const k of ['date', 'number', 'total']) if (!d[k] && r[k] != null && r[k] !== '') d[k] = r[k];
